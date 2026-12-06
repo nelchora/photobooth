@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>togethercuts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+
+    <div class="screen active" id="home">
+        <section class="hero">
+            <h1 class="logo" aria-label="togethercuts"></h1>
+            <p class="tag">Capture your favorite moments together and turn them into memories worth keeping forever.</p>
+            <div class="stack">
+                <button class="btn main" data-go="booth"><span class="cam-ico">📸</span> Start Snapping <span
+                        class="ar">→</span></button>
+                <button class="btn ghost" data-go="layout">Choose Your Layout <span class="ar">→</span></button>
+            </div>
+            <a class="down" href="#how" aria-label="See how it works">⌄</a>
+        </section>
+        <section class="how" id="how">
+            <h2>How it Works</h2>
+            <p class="sub">Good vibes, great poses, and memories worth keeping. Your photobooth experience starts here!
+            </p>
+            <div class="steps">
+                <div class="card" style="--i:0">
+                    <div class="num">1</div>
+                    <h3>Choose your layout</h3>
+                    <p>Select your preferred photobooth design.</p>
+                </div>
+                <div class="card" style="--i:1">
+                    <div class="num">2</div>
+                    <h3>Strike a pose</h3>
+                    <p>Allow camera access and pose for your shots.</p>
+                </div>
+                <div class="card" style="--i:2">
+                    <div class="num">3</div>
+                    <h3>Make it yours</h3>
+                    <p>Personalize your photos with fun designs and details.</p>
+                </div>
+                <div class="card" style="--i:3">
+                    <div class="num">4</div>
+                    <h3>Save it</h3>
+                    <p>Download your finished photostrip and keep it forever.</p>
+                </div>
+            </div>
+            <button class="btn main" data-go="layout">Let’s Capture!</button>
+        </section>
+    </div>
+
+    <div class="screen" id="layout">
+        <div class="page center">
+            <div style="text-align:left"><button class="back" data-go="home">← Home</button></div>
+            <h2 style="margin-top:12px">Choose your layout</h2>
+            <p class="sub">Pick how many shots you want in your photostrip.</p>
+            <div class="layouts" id="layouts">
+                <button class="lay" data-l="strip4" aria-pressed="true">
+                    <div class="mini"><i></i><i></i><i></i><i></i></div><b>Classic strip</b><small>4 photos</small>
+                </button>
+                <button class="lay" data-l="strip3" aria-pressed="false">
+                    <div class="mini"><i></i><i></i><i></i></div><b>Triple</b><small>3 photos</small>
+                </button>
+                <button class="lay" data-l="duo" aria-pressed="false">
+                    <div class="mini"><i></i><i></i></div><b>Duo</b><small>2 photos</small>
+                </button>
+                <button class="lay" data-l="grid" aria-pressed="false">
+                    <div class="mini g"><i></i><i></i><i></i><i></i></div><b>Square grid</b><small>4 photos</small>
+                </button>
+            </div>
+            <button class="btn main" data-go="booth">Continue <span class="ar">→</span></button>
+        </div>
+    </div>
+
+    <div class="screen" id="booth">
+        <div class="page">
+            <button class="back" id="backBooth" data-go="layout">← Layouts</button>
+            <div class="booth">
+                <section>
+                    <div class="cam">
+                        <video id="cam" autoplay playsinline muted></video>
+                        <div id="count" aria-live="assertive"></div>
+                        <div id="flash"></div>
+                    </div>
+                    <div class="panel">
+                        <h4>Filter</h4>
+                        <div class="row" id="filters">
+                            <button class="pill" data-f="normal" aria-pressed="true">Normal</button>
+                            <button class="pill" data-f="blush" aria-pressed="false">Blush</button>
+                            <button class="pill" data-f="mono" aria-pressed="false">Black &amp; white</button>
+                            <button class="pill" data-f="retro" aria-pressed="false">Retro</button>
+                            <button class="pill" data-f="dream" aria-pressed="false">Dreamy</button>
+                        </div>
+                        <h4>Strip color</h4>
+                        <div class="row" id="frames">
+                            <button class="sw" data-c="#f3e0ff" data-t="#8a0f80" style="background:#f3e0ff"
+                                aria-label="Lilac" aria-pressed="true"></button>
+                            <button class="sw" data-c="#fbcfe8" data-t="#8a0f80" style="background:#fbcfe8"
+                                aria-label="Pink" aria-pressed="false"></button>
+                            <button class="sw" data-c="#c7d2fe" data-t="#4c1d95" style="background:#c7d2fe"
+                                aria-label="Periwinkle" aria-pressed="false"></button>
+                            <button class="sw" data-c="#ffffff" data-t="#8a0f80" style="background:#ffffff"
+                                aria-label="White" aria-pressed="false"></button>
+                            <button class="sw" data-c="#4a044e" data-t="#ffffff" style="background:#4a044e"
+                                aria-label="Plum" aria-pressed="false"></button>
+                        </div>
+                        <h4>Sticker</h4>
+                        <div class="row" id="stickers">
+                            <button class="pill" data-s="" aria-pressed="true">None</button>
+                            <button class="pill" data-s="✨" aria-pressed="false">✨</button>
+                            <button class="pill" data-s="🎀" aria-pressed="false">🎀</button>
+                            <button class="pill" data-s="⭐" aria-pressed="false">⭐</button>
+                            <button class="pill" data-s="💜" aria-pressed="false">💜</button>
+                        </div>
+                        <h4>Caption</h4>
+                        <input class="txt" id="cap" maxlength="18" value="togethercuts" aria-label="Caption">
+                        <div class="actions">
+                            <button class="btn main sm" id="start" disabled>Start</button>
+                            <button class="btn ghost sm" id="save" disabled>Download strip</button>
+                            <button class="btn ghost sm" id="reset" disabled>Start over</button>
+                        </div>
+                        <p id="status" aria-live="polite">Starting your camera…</p>
+                    </div>
+                </section>
+                <aside>
+                    <canvas id="strip" width="420" height="1284" aria-label="Your photo strip"></canvas>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
