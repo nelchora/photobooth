@@ -589,7 +589,7 @@ aside {
     width: 100%;
     max-width: 15rem;
     height: auto;
-    border-radius: 0.375rem;
+    border-radius: 0;
     box-shadow: 0 0.625rem 1.5rem rgba(150, 60, 190, .35)
 }
 
@@ -624,8 +624,7 @@ a:focus-visible {
     }
 
     aside {
-        position: static;
-        order: -1
+        position: static
     }
 }
 

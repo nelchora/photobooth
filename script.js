@@ -145,18 +145,13 @@ function drawStrip() {
         const x = PAD + (i % d.c) * (d.pw + GAP), y = PAD + Math.floor(i / d.c) * (d.ph + GAP);
         sctx.save();
         sctx.beginPath();
-        sctx.roundRect(x, y, d.pw, d.ph, 14);
+        sctx.rect(x, y, d.pw, d.ph);
         sctx.clip();
         if (shots[i]) {
             sctx.drawImage(shots[i], x, y, d.pw, d.ph);
         } else {
-            sctx.fillStyle = 'rgba(255,255,255,.6)';
+            sctx.fillStyle = '#f7f1ff';
             sctx.fillRect(x, y, d.pw, d.ph);
-            sctx.fillStyle = 'rgba(138,15,128,.3)';
-            sctx.font = '600 56px Outfit, sans-serif';
-            sctx.textAlign = 'center';
-            sctx.textBaseline = 'middle';
-            sctx.fillText('♡', x + d.pw / 2, y + d.ph / 2);
         }
         sctx.restore();
         if (sticker) {
@@ -171,7 +166,7 @@ function drawStrip() {
     if (!plain) {
         sctx.fillStyle = 'rgba(255,255,255,.82)';
         sctx.beginPath();
-        sctx.roundRect(d.w * .1, fy + 6, d.w * .8, FOOT - 18, 22);
+        sctx.rect(d.w * .1, fy + 6, d.w * .8, FOOT - 18);
         sctx.fill();
     }
     sctx.fillStyle = plain ? textOn(frame) : '#8a0f80';
