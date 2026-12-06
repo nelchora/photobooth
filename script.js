@@ -154,28 +154,43 @@ function drawStrip() {
             sctx.fillRect(x, y, d.pw, d.ph);
         }
         sctx.restore();
-        if (sticker) {
-            sctx.font = '44px sans-serif';
-            sctx.textAlign = 'center';
-            sctx.textBaseline = 'middle';
-            sctx.fillText(sticker, x + d.pw - 32, y + 32);
-        }
     }
+    if (sticker) scatterStickers(d);
     const fy = d.h - FOOT;
     const plain = ['solid', 'radial', 'linear'].includes(frame.k);
-    if (!plain) {
-        sctx.fillStyle = 'rgba(255,255,255,.82)';
-        sctx.beginPath();
-        sctx.rect(d.w * .1, fy + 6, d.w * .8, FOOT - 18);
-        sctx.fill();
-    }
     sctx.fillStyle = plain ? textOn(frame) : '#8a0f80';
     sctx.textAlign = 'center';
     sctx.textBaseline = 'middle';
+    sctx.lineJoin = 'round';
+    sctx.strokeStyle = '#ffffff';
+    const put = (t, y, w) => { if (!plain) { sctx.lineWidth = w; sctx.strokeText(t, d.w / 2, y); } sctx.fillText(t, d.w / 2, y); };
     sctx.font = '600 38px Outfit, sans-serif';
-    sctx.fillText((sticker ? sticker + ' ' : '') + (caption || 'togethercuts') + (sticker ? ' ' + sticker : ''), d.w / 2, fy + 38);
+    put((sticker ? sticker + ' ' : '') + (caption || 'togethercuts') + (sticker ? ' ' + sticker : ''), fy + 38, 9);
     sctx.font = '400 22px Outfit, sans-serif';
-    sctx.fillText(new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }), d.w / 2, fy + 76);
+    put(new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }), fy + 76, 6);
+}
+
+function scatterStickers(d) {
+    const r = rnd(sticker.codePointAt(0) * 7 + d.n * 13 + d.c), k = d.pw / 372, m = d.c === 2 ? 2 : 3;
+    const A = [[0, 0], [1, 0], [0, 1], [1, 1], [.5, 0], [1, .5], [.5, 1], [0, .5]];
+    sctx.textAlign = 'center';
+    sctx.textBaseline = 'middle';
+    for (let i = 0; i < d.n; i++) {
+        const x = PAD + (i % d.c) * (d.pw + GAP), y = PAD + Math.floor(i / d.c) * (d.ph + GAP);
+        const pool = A.map(a => [r(), a]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+        for (let t = 0; t < m; t++) {
+            const sz = (34 + r() * 32) * k, half = sz * .6;
+            const px = Math.min(d.w - half, Math.max(half, x + pool[t][0] * d.pw + (r() - .5) * d.pw * .12));
+            const py = Math.max(half * .8, y + pool[t][1] * d.ph + (r() - .5) * d.ph * .12);
+            sctx.save();
+            sctx.translate(px, py);
+            sctx.rotate((r() - .5) * .9);
+            sctx.scale(r() > .5 ? -1 : 1, 1);
+            sctx.font = sz + 'px sans-serif';
+            sctx.fillText(sticker, 0, 0);
+            sctx.restore();
+        }
+    }
 }
 
 function grab() {
