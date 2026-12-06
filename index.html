@@ -56,12 +56,12 @@
 
     <div class="screen" id="layout">
         <div class="page center">
-            <div style="text-align:left"><button class="back" data-go="home">← Home</button></div>
+            <div style="text-align:left"><button class="back" data-go="home">← home</button></div>
             <h2 style="margin-top:12px">Choose your layout</h2>
             <p class="sub">Pick how many shots you want in your photostrip.</p>
             <div class="layouts" id="layouts">
                 <button class="lay" data-l="strip4" aria-pressed="true">
-                    <div class="mini"><i></i><i></i><i></i><i></i></div><b>Classic strip</b><small>4 photos</small>
+                    <div class="mini"><i></i><i></i><i></i><i></i></div><b>Classic Strip</b><small>4 photos</small>
                 </button>
                 <button class="lay" data-l="strip3" aria-pressed="false">
                     <div class="mini"><i></i><i></i><i></i></div><b>Triple</b><small>3 photos</small>
@@ -70,7 +70,7 @@
                     <div class="mini"><i></i><i></i></div><b>Duo</b><small>2 photos</small>
                 </button>
                 <button class="lay" data-l="grid" aria-pressed="false">
-                    <div class="mini g"><i></i><i></i><i></i><i></i></div><b>Square grid</b><small>4 photos</small>
+                    <div class="mini g"><i></i><i></i><i></i><i></i></div><b>Square Grid</b><small>4 photos</small>
                 </button>
             </div>
             <button class="btn main" data-go="booth">Continue <span class="ar">→</span></button>
@@ -79,7 +79,7 @@
 
     <div class="screen" id="booth">
         <div class="page">
-            <button class="back" id="backBooth" data-go="layout">← Layouts</button>
+            <button class="back" id="backBooth" data-go="layout">← layouts</button>
             <div class="booth">
                 <section>
                     <div class="cam">
@@ -87,7 +87,14 @@
                         <div id="count" aria-live="assertive"></div>
                         <div id="flash"></div>
                     </div>
+                    <div class="snap"><button class="btn main" id="start" disabled>Take Photo</button></div>
                     <div class="panel">
+                        <h4>Timer</h4>
+                        <div class="row" id="timers">
+                            <button class="pill" data-t="3" aria-pressed="true">3 sec</button>
+                            <button class="pill" data-t="5" aria-pressed="false">5 sec</button>
+                            <button class="pill" data-t="10" aria-pressed="false">10 sec</button>
+                        </div>
                         <h4>Filter</h4>
                         <div class="row" id="filters">
                             <button class="pill" data-f="normal" aria-pressed="true">Normal</button>
@@ -96,31 +103,13 @@
                             <button class="pill" data-f="retro" aria-pressed="false">Retro</button>
                             <button class="pill" data-f="dream" aria-pressed="false">Dreamy</button>
                         </div>
-                        <h4>Strip color</h4>
-                        <div class="row" id="frames">
-                            <button class="sw" data-c="#f3e0ff" data-t="#8a0f80" style="background:#f3e0ff"
-                                aria-label="Lilac" aria-pressed="true"></button>
-                            <button class="sw" data-c="#fbcfe8" data-t="#8a0f80" style="background:#fbcfe8"
-                                aria-label="Pink" aria-pressed="false"></button>
-                            <button class="sw" data-c="#c7d2fe" data-t="#4c1d95" style="background:#c7d2fe"
-                                aria-label="Periwinkle" aria-pressed="false"></button>
-                            <button class="sw" data-c="#ffffff" data-t="#8a0f80" style="background:#ffffff"
-                                aria-label="White" aria-pressed="false"></button>
-                            <button class="sw" data-c="#4a044e" data-t="#ffffff" style="background:#4a044e"
-                                aria-label="Plum" aria-pressed="false"></button>
-                        </div>
-                        <h4>Sticker</h4>
-                        <div class="row" id="stickers">
-                            <button class="pill" data-s="" aria-pressed="true">None</button>
-                            <button class="pill" data-s="✨" aria-pressed="false">✨</button>
-                            <button class="pill" data-s="🎀" aria-pressed="false">🎀</button>
-                            <button class="pill" data-s="⭐" aria-pressed="false">⭐</button>
-                            <button class="pill" data-s="💜" aria-pressed="false">💜</button>
-                        </div>
+                        <h4>Frame color</h4>
+                        <div class="row" id="frames"></div>
+                        <h4>Stickers</h4>
+                        <div class="row" id="stickers"></div>
                         <h4>Caption</h4>
                         <input class="txt" id="cap" maxlength="18" value="togethercuts" aria-label="Caption">
                         <div class="actions">
-                            <button class="btn main sm" id="start" disabled>Start</button>
                             <button class="btn ghost sm" id="save" disabled>Download strip</button>
                             <button class="btn ghost sm" id="reset" disabled>Start over</button>
                         </div>
